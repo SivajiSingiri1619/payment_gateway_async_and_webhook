@@ -12,7 +12,6 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./backend/src/main/resources/db/migration:/docker-entrypoint-initdb.d
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U gateway_user -d payment_gateway"]
       interval: 10s
@@ -52,8 +51,6 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-    volumes:
-      - ./backend:/app
 
   worker:
     build:
@@ -77,8 +74,6 @@ services:
         condition: service_healthy
       api:
         condition: service_started
-    volumes:
-      - ./backend:/app
 
   dashboard:
     build:

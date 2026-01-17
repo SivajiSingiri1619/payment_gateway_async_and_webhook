@@ -6,9 +6,6 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "refunds")
-@org.hibernate.annotations.Index(name = "idx_refunds_payment_id", columnNames = "payment_id")
-@org.hibernate.annotations.Index(name = "idx_refunds_merchant_id", columnNames = "merchant_id")
-@org.hibernate.annotations.Index(name = "idx_refunds_status", columnNames = "status")
 public class Refund {
     @Id
     @Column(length = 64)

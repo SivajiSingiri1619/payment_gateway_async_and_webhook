@@ -163,7 +163,6 @@ public class PaymentController {
             }
 
             payment.setCaptured(true);
-            payment.setUpdatedAt(LocalDateTime.now());
             paymentRepository.save(payment);
 
             return ResponseEntity.ok(createPaymentResponse(payment));

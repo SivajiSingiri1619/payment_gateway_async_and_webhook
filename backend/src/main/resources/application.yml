@@ -10,7 +10,7 @@ spring:
   
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: none
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQL10Dialect
@@ -48,12 +48,6 @@ payment:
   test-processing-delay: ${TEST_PROCESSING_DELAY:1000}
   test-payment-success: ${TEST_PAYMENT_SUCCESS:true}
   webhook-retry-intervals-test: ${WEBHOOK_RETRY_INTERVALS_TEST:false}
-
-rqueue:
-  enabled: true
-  redis-host: ${REDIS_HOST:localhost}
-  redis-port: ${REDIS_PORT:6379}
-  package-name: com.gateway.jobs
 
 logging:
   level:

@@ -26,6 +26,13 @@
         <bull.version>4.11.4</bull.version>
     </properties>
 
+    <repositories>
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
+        </repository>
+    </repositories>
+
     <dependencies>
         <!-- Spring Boot Starters -->
         <dependency>
@@ -69,11 +76,11 @@
         </dependency>
 
         <!-- Bull (Node.js style queue for Java) -->
-        <dependency>
+        <!-- <dependency>
             <groupId>com.github.sonus21</groupId>
             <artifactId>rqueue</artifactId>
             <version>2.16.2</version>
-        </dependency>
+        </dependency> -->
 
         <!-- HTTP Client -->
         <dependency>

@@ -5,11 +5,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.serializer.StringRedisSerializer;
-import org.springframework.scheduling.annotation.EnableScheduling;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Configuration
-@EnableScheduling
 public class AppConfig {
 
     @Bean
@@ -22,10 +19,5 @@ public class AppConfig {
         template.setHashKeySerializer(stringSerializer);
         
         return template;
-    }
-
-    @Bean
-    public ObjectMapper objectMapper() {
-        return new ObjectMapper();
     }
 }

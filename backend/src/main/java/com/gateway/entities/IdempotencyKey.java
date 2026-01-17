@@ -6,7 +6,6 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "idempotency_keys")
-@org.hibernate.annotations.Index(name = "idx_idempotency_keys_expires_at", columnNames = "expires_at")
 public class IdempotencyKey {
     @Id
     @Column(length = 255)

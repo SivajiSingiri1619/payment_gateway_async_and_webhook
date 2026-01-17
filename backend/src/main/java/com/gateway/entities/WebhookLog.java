@@ -7,8 +7,6 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "webhook_logs")
-@org.hibernate.annotations.Index(name = "idx_webhook_logs_merchant_id", columnNames = "merchant_id")
-@org.hibernate.annotations.Index(name = "idx_webhook_logs_status", columnNames = "status")
 public class WebhookLog {
     @Id
     @Column(columnDefinition = "UUID")
