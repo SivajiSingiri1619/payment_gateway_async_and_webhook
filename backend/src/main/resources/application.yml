@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: payment-gateway-api
+  
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/payment_gateway}
+    username: ${SPRING_DATASOURCE_USERNAME:gateway_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:gateway_pass}
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQL10Dialect
+        jdbc:
+          batch_size: 25
+        order_inserts: true
+        order_updates: true
+  
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    timeout: 2000ms
+    jedis:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+  
+  flyway:
+    locations: classpath:db/migration
+
+server:
+  port: 8000
+  servlet:
+    context-path: /
+
+# Custom Configuration
+payment:
+  processing-delay-min: 5000
+  processing-delay-max: 10000
+  webhook:
+    timeout: 5000
+    retry-intervals: "0,60,300,1800,7200"
+  test-mode: ${TEST_MODE:false}
+  test-processing-delay: ${TEST_PROCESSING_DELAY:1000}
+  test-payment-success: ${TEST_PAYMENT_SUCCESS:true}
+  webhook-retry-intervals-test: ${WEBHOOK_RETRY_INTERVALS_TEST:false}
+
+rqueue:
+  enabled: true
+  redis-host: ${REDIS_HOST:localhost}
+  redis-port: ${REDIS_PORT:6379}
+  package-name: com.gateway.jobs
+
+logging:
+  level:
+    root: INFO
+    com.gateway: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

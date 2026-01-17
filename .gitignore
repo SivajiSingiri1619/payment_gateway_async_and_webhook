@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+*.jar
+*.jar
+target/
+*.o
+*.a
+*.so
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite
+
+# Docker
+.dockerignore
+
+# Coverage
+coverage/
+.coverage
+
+# Temporary
+tmp/
+temp/
